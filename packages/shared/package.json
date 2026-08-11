@@ -1,0 +1,29 @@
+{
+  "name": "@sitefestas/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Domain/infra layer shared by apps/store and apps/admin (Supabase clients, DB types, Mercado Pago, QR code signing, email). No UI here — see each app's own components/ui and lib/utils.ts.",
+  "exports": {
+    "./types/database": "./src/types/database.ts",
+    "./supabase/server": "./src/supabase/server.ts",
+    "./supabase/client": "./src/supabase/client.ts",
+    "./supabase/middleware": "./src/supabase/middleware.ts",
+    "./auth/getAdminSession": "./src/auth/getAdminSession.ts",
+    "./mercadopago/client": "./src/mercadopago/client.ts",
+    "./mercadopago/getPayment": "./src/mercadopago/getPayment.ts",
+    "./mercadopago/settings": "./src/mercadopago/settings.ts",
+    "./qrcode/sign": "./src/qrcode/sign.ts",
+    "./qrcode/generate": "./src/qrcode/generate.ts",
+    "./email/resend": "./src/email/resend.ts",
+    "./email/sendTicketEmail": "./src/email/sendTicketEmail.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.4",
+    "@supabase/supabase-js": "^2.112.1",
+    "qrcode": "^1.5.4",
+    "resend": "^6.18.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6"
+  }
+}

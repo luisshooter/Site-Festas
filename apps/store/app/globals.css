@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+@source "../components/originkit";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-unbounded);
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Site-Festas é um site de venda de ingressos com identidade sempre escura
+ * (combina com o fundo default do efeito Thunderstrike). Não há alternância
+ * light/dark no público — por isso a paleta abaixo vive tanto em `:root`
+ * quanto em `.dark`, e `<html>` já nasce com a classe `dark` (ver
+ * `app/layout.tsx`). Isso também garante que componentes vendored (ex:
+ * `components/ui/expandable.tsx`, que usa classes tipo `dark:bg-muted`)
+ * resolvam para o tema correto.
+ *
+ * Acento primário: laranja elétrico (#f5720f), a mesma cor default do raio
+ * do Thunderstrike (`rgb(245, 114, 25)`). Acento secundário: âmbar/amarelo
+ * quente (#ffb020), usado para contraste/destaque sem cair em roxo.
+ */
+:root {
+  --background: #0b0906;
+  --foreground: #f8f0e3;
+  --card: #171310;
+  --card-foreground: #f8f0e3;
+  --popover: #14110d;
+  --popover-foreground: #f8f0e3;
+  --primary: #f5720f;
+  --primary-foreground: #170d05;
+  --secondary: #241c15;
+  --secondary-foreground: #f8f0e3;
+  --muted: #1d1712;
+  --muted-foreground: #b7a894;
+  --accent: #ffb020;
+  --accent-foreground: #170d05;
+  --destructive: #ef4444;
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: #f5720f;
+  --chart-1: #f5720f;
+  --chart-2: #ffb020;
+  --chart-3: #ff9540;
+  --chart-4: #b7a894;
+  --chart-5: #7a6b57;
+  --radius: 1rem;
+  --sidebar: #100d0a;
+  --sidebar-foreground: #f8f0e3;
+  --sidebar-primary: #f5720f;
+  --sidebar-primary-foreground: #170d05;
+  --sidebar-accent: #241c15;
+  --sidebar-accent-foreground: #f8f0e3;
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: #f5720f;
+}
+
+.dark {
+  --background: #0b0906;
+  --foreground: #f8f0e3;
+  --card: #171310;
+  --card-foreground: #f8f0e3;
+  --popover: #14110d;
+  --popover-foreground: #f8f0e3;
+  --primary: #f5720f;
+  --primary-foreground: #170d05;
+  --secondary: #241c15;
+  --secondary-foreground: #f8f0e3;
+  --muted: #1d1712;
+  --muted-foreground: #b7a894;
+  --accent: #ffb020;
+  --accent-foreground: #170d05;
+  --destructive: #ef4444;
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: #f5720f;
+  --chart-1: #f5720f;
+  --chart-2: #ffb020;
+  --chart-3: #ff9540;
+  --chart-4: #b7a894;
+  --chart-5: #7a6b57;
+  --sidebar: #100d0a;
+  --sidebar-foreground: #f8f0e3;
+  --sidebar-primary: #f5720f;
+  --sidebar-primary-foreground: #170d05;
+  --sidebar-accent: #241c15;
+  --sidebar-accent-foreground: #f8f0e3;
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: #f5720f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Faixa de brilho quente usada atrás de headings/CTAs — reforça o clima
+   "elétrico" do Thunderstrike sem recorrer a gradiente roxo/azul genérico. */
+@utility text-gradient-brand {
+  background-image: linear-gradient(90deg, #f5720f 0%, #ffb020 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
